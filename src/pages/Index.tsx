@@ -3,6 +3,7 @@ import { PainPointsSection } from "@/components/sections/PainPointsSection";
 import { StepsSection } from "@/components/sections/StepsSection";
 import { PackagesSection } from "@/components/sections/PackagesSection";
 import { GuaranteesSection } from "@/components/sections/GuaranteesSection";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 const Index = () => {
@@ -13,6 +14,7 @@ const Index = () => {
       <StepsSection />
       <PackagesSection />
       <GuaranteesSection />
+      <FAQSection />
       <CTASection />
     </main>
   );
