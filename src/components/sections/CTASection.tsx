@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Phone, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const CTASection = () => {
   const scrollToPackages = () => {
@@ -23,7 +23,7 @@ export const CTASection = () => {
             Розпочніть роботу вже сьогодні та отримайте можливість легально заробляти на підвищенні кваліфікації
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               variant="accent" 
               size="lg"
@@ -33,17 +33,6 @@ export const CTASection = () => {
               Замовити Пакет "Під Ключ" за 10 000 грн
               <ArrowRight className="ml-2" />
             </Button>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center text-primary-foreground">
-            <a href="tel:+380000000000" className="flex items-center gap-2 hover:text-accent transition-colors">
-              <Phone className="w-5 h-5" />
-              <span>+38 (000) 000-00-00</span>
-            </a>
-            <a href="mailto:info@licenseoffice.com" className="flex items-center gap-2 hover:text-accent transition-colors">
-              <Mail className="w-5 h-5" />
-              <span>info@licenseoffice.com</span>
-            </a>
           </div>
         </div>
       </div>

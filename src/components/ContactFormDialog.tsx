@@ -32,7 +32,6 @@ import { toast } from "@/hooks/use-toast";
 const formSchema = z.object({
   name: z.string().trim().min(2, { message: "Введіть ваше ім'я" }).max(100),
   phone: z.string().trim().min(10, { message: "Введіть коректний номер телефону" }).max(20),
-  email: z.string().trim().email({ message: "Введіть коректний email" }).max(255),
   package: z.string().min(1, { message: "Оберіть пакет" }),
   comment: z.string().max(500).optional(),
 });
@@ -51,7 +50,6 @@ export const ContactFormDialog = ({ open, onOpenChange, defaultPackage }: Contac
     defaultValues: {
       name: "",
       phone: "",
-      email: "",
       package: defaultPackage || "",
       comment: "",
     },
@@ -109,20 +107,6 @@ export const ContactFormDialog = ({ open, onOpenChange, defaultPackage }: Contac
                   <FormLabel>Телефон *</FormLabel>
                   <FormControl>
                     <Input placeholder="+380 XX XXX XX XX" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email *</FormLabel>
-                  <FormControl>
-                    <Input placeholder="example@email.com" type="email" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
