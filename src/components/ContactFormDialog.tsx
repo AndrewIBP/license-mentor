@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -54,6 +54,12 @@ export const ContactFormDialog = ({ open, onOpenChange, defaultPackage }: Contac
       comment: "",
     },
   });
+
+  useEffect(() => {
+    if (defaultPackage && open) {
+      form.setValue("package", defaultPackage);
+    }
+  }, [defaultPackage, open, form]);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
