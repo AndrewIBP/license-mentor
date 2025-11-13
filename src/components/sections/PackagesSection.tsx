@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Check, Star } from "lucide-react";
+import { ContactFormDialog } from "@/components/ContactFormDialog";
 
 const packages = [
   {
@@ -49,8 +51,21 @@ const packages = [
 ];
 
 export const PackagesSection = () => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState<string>("");
+
+  const handleSelectPackage = (packageValue: string) => {
+    setSelectedPackage(packageValue);
+    setDialogOpen(true);
+  };
+
   return (
     <section id="packages" className="py-20 bg-gradient-light">
+      <ContactFormDialog 
+        open={dialogOpen} 
+        onOpenChange={setDialogOpen}
+        defaultPackage={selectedPackage}
+      />
       <div className="container px-4 mx-auto">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -65,7 +80,7 @@ export const PackagesSection = () => {
           {packages.map((pkg, index) => (
             <Card 
               key={index} 
-              className={`p-8 shadow-md hover:shadow-xl transition-all relative ${
+              className={`p-8 shadow-md hover:shadow-xl transition-all relative flex flex-col ${
                 pkg.recommended ? 'border-2 border-accent scale-105' : ''
               }`}
             >
@@ -121,9 +136,10 @@ export const PackagesSection = () => {
               </div>
               
               <Button 
-                variant={pkg.variant}
-                className="w-full"
+                variant="accent"
+                className="w-full mt-auto"
                 size="lg"
+                onClick={() => handleSelectPackage(index === 0 ? 'start' : index === 1 ? 'licensing' : 'turnkey')}
               >
                 Обрати пакет
               </Button>
